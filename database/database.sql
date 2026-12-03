@@ -6,14 +6,7 @@ CREATE DATABASE IF NOT EXISTS course_enrollment_system
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE course_enrollment_system;
 
-SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS payments;
-DROP TABLE IF EXISTS enrollments;
-DROP TABLE IF EXISTS courses;
-DROP TABLE IF EXISTS users;
-SET FOREIGN_KEY_CHECKS = 1;
-
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   full_name VARCHAR(150) NOT NULL,
   email VARCHAR(190) NOT NULL UNIQUE,
@@ -25,7 +18,7 @@ CREATE TABLE users (
   INDEX idx_users_role (role)
 ) ENGINE=InnoDB;
 
-CREATE TABLE courses (
+CREATE TABLE IF NOT EXISTS courses (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   title VARCHAR(180) NOT NULL,
   description TEXT NOT NULL,
@@ -37,7 +30,7 @@ CREATE TABLE courses (
   INDEX idx_courses_status (status)
 ) ENGINE=InnoDB;
 
-CREATE TABLE enrollments (
+CREATE TABLE IF NOT EXISTS enrollments (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   student_id INT UNSIGNED NOT NULL,
   course_id INT UNSIGNED NOT NULL,
@@ -53,7 +46,7 @@ CREATE TABLE enrollments (
   INDEX idx_enrollments_course (course_id)
 ) ENGINE=InnoDB;
 
-CREATE TABLE payments (
+CREATE TABLE IF NOT EXISTS payments (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   enrollment_id INT UNSIGNED NOT NULL,
   provider ENUM('paystack','mpesa') NOT NULL,
